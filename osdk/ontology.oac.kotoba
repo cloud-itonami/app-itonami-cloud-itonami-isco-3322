@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3322
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.salesrepresentationpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3322")
+  (:iri-base "https://itonami.cloud/ns/sales-representation-practice#")
+
+  (class :sales-representation-practice/SalesOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:sales-representation-practice/DomainGovernedArtifact])
+    (:primary-key :sales-representation-practice/orderId)
+    (:required [:sales-representation-practice/orderId :sales-representation-practice/orderStatus :sales-representation-practice/sampleCount :sales-representation-practice/totalAmount :sales-representation-practice/isCommitted :sales-representation-practice/runId :sales-representation-practice/entryId])
+    (:invariant "Hard invariants are always enforced and never overridable; soft policies may be overridden only by explicit human approval.")
+    (:meaning "Enforces hard invariants and soft policies on order lifecycle transitions; gates commit and approval decisions."))
+
+  (class :sales-representation-practice/ProductSample
+    (:extends [:kotoba/Resource])
+    (:implements [:sales-representation-practice/DomainGovernedArtifact])
+    (:primary-key :sales-representation-practice/sampleId)
+    (:required [:sales-representation-practice/sampleId :sales-representation-practice/sampleName :sales-representation-practice/quantity :sales-representation-practice/isAvailable :sales-representation-practice/lastInspectedAt :sales-representation-practice/orderId])
+    (:invariant "Every order must traverse at least one govern phase before reaching commit; no order may bypass the governor.")
+    (:meaning "State-graph orchestrator (intake → advise → govern → decide → commit/hold) that drives the order lifecycle."))
+
+  (class :sales-representation-practice/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:sales-representation-practice/DomainGovernedArtifact])
+    (:primary-key :sales-representation-practice/policyId)
+    (:required [:sales-representation-practice/policyId :sales-representation-practice/policyName :sales-representation-practice/isHardInvariant :sales-representation-practice/thresholdValue :sales-representation-practice/enforcedAt :sales-representation-practice/orderId])
+    (:invariant "Ledger entries are immutable once written; no entry may be deleted or modified after recording.")
+    (:meaning "Append-only, immutable record of all governance decisions and order commitments for traceability."))
+
+  (class :sales-representation-practice/ActorPipelineRun
+    (:extends [:kotoba/Resource])
+    (:implements [:sales-representation-practice/DomainGovernedArtifact])
+    (:primary-key :sales-representation-practice/runId)
+    (:required [:sales-representation-practice/runId :sales-representation-practice/currentState :sales-representation-practice/isEscalated :sales-representation-practice/isHeld :sales-representation-practice/startedAt])
+    (:invariant "The robot may only handle samples marked as available; it cannot distribute unavailable samples.")
+    (:meaning "Robotic process that manages physical sample inventory and generates order documentation."))
+
+  (class :sales-representation-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:sales-representation-practice/DomainGovernedArtifact])
+    (:primary-key :sales-representation-practice/entryId)
+    (:required [:sales-representation-practice/entryId :sales-representation-practice/actionType :sales-representation-practice/actorId :sales-representation-practice/isImmutable :sales-representation-practice/recordedAt])
+    (:invariant "Advisor recommendations are advisory only and do not override governor decisions.")
+    (:meaning "Advisory entity that evaluates order proposals and provides scored recommendations within the pipeline."))
+
+  (class :sales-representation-practice/SalesAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:sales-representation-practice/DomainGovernedArtifact])
+    (:primary-key :sales-representation-practice/advisorId)
+    (:required [:sales-representation-practice/advisorId :sales-representation-practice/advisorName :sales-representation-practice/recommendationScore :sales-representation-practice/isActive :sales-representation-practice/lastActiveAt :sales-representation-practice/runId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An advisory entity that evaluates order proposals and provides recommendations within the actor pipeline."))
+
+  (relation :sales-representation-practice/orderContainsSample
+    (:from :sales-representation-practice/SalesOrder)
+    (:to :sales-representation-practice/ProductSample)
+    (:foreign-key :sales-representation-practice/orderId))
+
+  (relation :sales-representation-practice/orderGovernedByPolicy
+    (:from :sales-representation-practice/SalesOrder)
+    (:to :sales-representation-practice/GovernorPolicy)
+    (:foreign-key :sales-representation-practice/orderId))
+
+  (relation :sales-representation-practice/pipelineRunProducesOrder
+    (:from :sales-representation-practice/ActorPipelineRun)
+    (:to :sales-representation-practice/SalesOrder)
+    (:foreign-key :sales-representation-practice/runId))
+
+  (relation :sales-representation-practice/pipelineRunAdvisedBy
+    (:from :sales-representation-practice/ActorPipelineRun)
+    (:to :sales-representation-practice/SalesAdvisor)
+    (:foreign-key :sales-representation-practice/runId))
+
+  (relation :sales-representation-practice/ledgerEntryRecordsOrder
+    (:from :sales-representation-practice/AuditLedgerEntry)
+    (:to :sales-representation-practice/SalesOrder)
+    (:foreign-key :sales-representation-practice/entryId))
+
+  (action :sales-representation-practice/submit-order
+    (:target :sales-representation-practice/SalesOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an order from draft to submitted state, triggering the actor pipeline intake phase."))
+
+  (action :sales-representation-practice/approve-order
+    (:target :sales-representation-practice/SalesOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records governor approval for an order that passed the govern phase, enabling commit."))
+
+  (action :sales-representation-practice/commit-order
+    (:target :sales-representation-practice/SalesOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes an approved order by writing it to the audit ledger and marking it as committed."))
+
+  (action :sales-representation-practice/hold-order
+    (:target :sales-representation-practice/SalesOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Places an order in a hard hold state when a governor invariant is violated, blocking further progression."))
+
+  (action :sales-representation-practice/escalate-order
+    (:target :sales-representation-practice/SalesOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags an order for human-in-the-loop approval when the pipeline reaches the request-approval state."))
+
+  (action :sales-representation-practice/inspect-sample
+    (:target :sales-representation-practice/ProductSample)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a quality inspection of a product sample, updating the lastInspectedAt timestamp."))
+
+)
