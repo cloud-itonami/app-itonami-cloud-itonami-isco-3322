@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorPipelineRun } from './ActorPipelineRun.js';
+import type { Isco3322SchemeEntry } from './Isco3322SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SalesAdvisor {
+export namespace Isco3322Receipt {
   export type PropertyKeys =
-    | 'advisorId'
-    | 'advisorName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastActiveAt'
-    | 'recommendationScore'
-    | 'runId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly pipelineRuns: $SingleLinkAccessor<ActorPipelineRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3322SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AdvisorName'
-     */
-    readonly advisorName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace SalesAdvisor {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RecommendationScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recommendationScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RootCid'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SalesAdvisor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SalesAdvisor, SalesAdvisor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3322Receipt, Isco3322Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SalesAdvisor.Props = keyof SalesAdvisor.Props,
-  > = $Osdk.Instance<SalesAdvisor, OPTIONS, K>;
+    K extends keyof Isco3322Receipt.Props = keyof Isco3322Receipt.Props,
+  > = $Osdk.Instance<Isco3322Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SalesAdvisor.Props = keyof SalesAdvisor.Props,
+    K extends keyof Isco3322Receipt.Props = keyof Isco3322Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SalesAdvisor extends $ObjectTypeDefinition {
+export interface Isco3322Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SalesAdvisor';
-  primaryKeyApiName: 'advisorId';
+  apiName: 'Isco3322Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SalesAdvisor.ObjectSet;
-    props: SalesAdvisor.Props;
-    linksType: SalesAdvisor.Links;
-    strictProps: SalesAdvisor.StrictProps;
-    requiredProps: 'advisorId';
-    apiName: 'SalesAdvisor';
-    description: 'An advisory entity that evaluates order proposals and provides recommendations within the actor pipeline.';
-    displayName: 'Sales Advisor';
+    objectSet: Isco3322Receipt.ObjectSet;
+    props: Isco3322Receipt.Props;
+    linksType: Isco3322Receipt.Links;
+    strictProps: Isco3322Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3322Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3322.';
+    displayName: 'ISCO-3322 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface SalesAdvisor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipelineRuns: $ObjectMetadata.Link<ActorPipelineRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3322SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'advisorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AdvisorName'
-       */
-      advisorName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface SalesAdvisor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'ReceiptId'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecommendationScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      recommendationScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RootCid'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SalesAdvisor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SalesAdvisor';
+    rid: 'ri.Isco3322Receipt';
     status: 'ACTIVE';
-    titleProperty: 'advisorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SalesAdvisor = {
+export const Isco3322Receipt = {
   type: 'object',
-  apiName: 'SalesAdvisor',
+  apiName: 'Isco3322Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'advisorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SalesAdvisor',
+    rid: 'ri.Isco3322Receipt',
   },
-} satisfies SalesAdvisor & { internalDoNotUseMetadata: { rid: string } } as SalesAdvisor;
+} satisfies Isco3322Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3322Receipt;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalesOrder } from './SalesOrder.js';
-import type { SalesAdvisor } from './SalesAdvisor.js';
+import type { Isco3322ConceptNode } from './Isco3322ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ActorPipelineRun {
+export namespace Isco3322CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentState'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'isHeld'
-    | 'runId'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advisors: SalesAdvisor.ObjectSet;
-    readonly producedOrders: SalesOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3322ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace ActorPipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentState: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,27 +82,33 @@ export namespace ActorPipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'MappingRelation'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsHeld'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHeld: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace ActorPipelineRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ActorPipelineRun, ActorPipelineRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3322CrosswalkEdge, Isco3322CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorPipelineRun.Props = keyof ActorPipelineRun.Props,
-  > = $Osdk.Instance<ActorPipelineRun, OPTIONS, K>;
+    K extends keyof Isco3322CrosswalkEdge.Props = keyof Isco3322CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3322CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorPipelineRun.Props = keyof ActorPipelineRun.Props,
+    K extends keyof Isco3322CrosswalkEdge.Props = keyof Isco3322CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ActorPipelineRun extends $ObjectTypeDefinition {
+export interface Isco3322CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ActorPipelineRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco3322CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ActorPipelineRun.ObjectSet;
-    props: ActorPipelineRun.Props;
-    linksType: ActorPipelineRun.Links;
-    strictProps: ActorPipelineRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ActorPipelineRun';
-    description: 'A single execution of the SalesRepresentationActor state graph (intake → advise → govern → decide → commit/hold).';
-    displayName: 'Actor Pipeline Run';
+    objectSet: Isco3322CrosswalkEdge.ObjectSet;
+    props: Isco3322CrosswalkEdge.Props;
+    linksType: Isco3322CrosswalkEdge.Links;
+    strictProps: Isco3322CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3322CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3322 concepts to external registries.';
+    displayName: 'ISCO-3322 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +160,30 @@ export interface ActorPipelineRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisors: $ObjectMetadata.Link<SalesAdvisor, true>;
-      producedOrders: $ObjectMetadata.Link<SalesOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3322ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +193,9 @@ export interface ActorPipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentState'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +217,33 @@ export interface ActorPipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'MappingRelation'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsHeld'
+       *   display name: 'OntologyVerificationState'
        */
-      isHeld: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,21 +257,21 @@ export interface ActorPipelineRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ActorPipelineRun';
+    rid: 'ri.Isco3322CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ActorPipelineRun = {
+export const Isco3322CrosswalkEdge = {
   type: 'object',
-  apiName: 'ActorPipelineRun',
+  apiName: 'Isco3322CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ActorPipelineRun',
+    rid: 'ri.Isco3322CrosswalkEdge',
   },
-} satisfies ActorPipelineRun & { internalDoNotUseMetadata: { rid: string } } as ActorPipelineRun;
+} satisfies Isco3322CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3322CrosswalkEdge;
